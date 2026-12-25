@@ -1,7 +1,7 @@
 <!-- Author: Samir Vijay Kumar · © 2026 Samir Vijay Kumar. All rights reserved. -->
 # Inbox That Knows
 
-A professional inbox that sorts real opportunities from pitches, makes a polite "no" one tap, and never lets an important thread go quiet.
+A professional inbox that shows why each message is there, clears pitches without rewarding the sender, and brings quiet conversations back.
 
 **Unofficial concept.** Not affiliated with, or endorsed by, LinkedIn. No LinkedIn logos or brand assets are used; the interface follows LinkedIn's public visual language. People and companies in the prototype are fictional.
 
@@ -28,8 +28,9 @@ Then open http://localhost:8765
 ## Prototype modes
 
 - `app/`: full prototype. Desktop (900px and wider) shows three panes; narrower screens show the phone layout.
-- `app/?embed=1`: no top strip, used inside the story page. The page's "Try it in 4 steps" drives it through `postMessage` (same origin only).
-- `app/?view=pitch|inmail|followup`: opens at that step.
+- `app/?embed=1`: no top strip, used inside the story page. The page's "Try it in 5 steps" drives it through `postMessage` (same origin only).
+- `app/?view=pitch|unsure|inmail|followup`: opens at that step.
+- `app/?tour=1`: opens with the guided steps on screen. Phones use this from the story page.
 
 ## Rights
 

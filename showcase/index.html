@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Inbox That Knows · an unofficial messaging concept by Samir Vijay Kumar</title>
-<meta name="description" content="A professional inbox that sorts real opportunities from pitches, makes a polite no one tap, and never lets an important thread go quiet. Unofficial concept by Samir Vijay Kumar, not affiliated with LinkedIn.">
+<meta name="description" content="A professional inbox that shows why each message is there, clears pitches without rewarding the sender, and brings quiet conversations back. Unofficial concept by Samir Vijay Kumar, not affiliated with LinkedIn.">
 <meta name="author" content="Samir Vijay Kumar">
 <meta property="og:title" content="Inbox That Knows">
 <meta property="og:description" content="An unofficial professional-messaging concept by Samir Vijay Kumar.">
@@ -43,9 +43,10 @@ h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,68px);line-
 .role{font-size:14px;color:var(--muted);margin:0 0 28px}
 .tour h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
 .tour ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:520px}
+.tour button{line-height:1.5}
 .tour button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font:inherit;cursor:pointer;color:var(--ink)}
 .tour button:hover,.tour button[aria-current="true"]{border-color:var(--ink)}
-.tour button b{font-family:var(--serif);font-size:44px;line-height:.9;min-width:30px;align-self:flex-start;padding-top:2px}
+.tour button b{font-family:var(--serif);font-size:36px;line-height:1;min-width:28px;align-self:flex-start;padding-top:2px}
 .tour button span{display:block;font-size:13px;color:var(--muted)}
 .tour .row2{display:flex;gap:16px;margin-top:14px;font-size:14px;font-weight:600}
 .tour .row2 button{all:unset;cursor:pointer;text-decoration:underline}
@@ -53,6 +54,18 @@ h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,68px);line-
 .phone{width:410px;height:820px;border-radius:52px;background:#1d1d1f;padding:12px;box-shadow:0 30px 60px -20px rgba(41,41,43,.45)}
 .phone iframe{width:100%;height:100%;border:0;border-radius:42px;background:#fff}
 .poster{display:none}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0 0 12px}
+.ba figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ba figcaption{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
+.ba figcaption span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.ba ol{list-style:none;margin:0;padding:6px 0}
+.ba li{display:flex;justify-content:space-between;gap:12px;padding:7px 18px;font-size:14px;line-height:1.5}
+.ba li small{display:block;color:var(--muted);font-size:12.5px}
+.ba li time{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.ba li.real{background:#E8F3EC}.ba li.h{font-size:12.5px;font-weight:600;color:var(--muted);padding-top:12px}
+.cmp{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:15px;line-height:1.6;margin:0 0 14px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:14px 18px;border-top:1px solid var(--line)}
+.cmp thead th{border-top:0;font-size:13px;color:var(--muted)}.cmp tbody th{font-weight:600;width:20%}.cmp td{width:40%}
 .sec{padding:72px 0;border-top:1px solid var(--line)}
 .kicker{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
 h2.st{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin:0 0 24px;max-width:22em}
@@ -78,7 +91,7 @@ h2.st{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,42px);
 .feat .num{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.08em}
 .feat p{margin:0 0 16px;max-width:34em}
 .feat .why{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px}
-.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .shots figure{margin:0}.shots img{border-radius:18px;border:1px solid var(--line)}
 .shots figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 .wide{margin-top:28px;border-radius:12px;border:1px solid var(--line)}
@@ -95,19 +108,24 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
 footer .links a{border:1px solid rgba(250,247,242,.4);border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;font-size:14px}
 footer .links a:first-child{background:var(--paper);color:var(--ink)}
 footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top:4px}
-@media(max-width:1020px){.hero{grid-template-columns:1fr}.stage{justify-self:start}.shots{grid-template-columns:repeat(3,1fr)}.top nav{display:none}.top .cta{margin-left:auto}}
+@media(max-width:1020px){.hero{grid-template-columns:1fr}.stage{justify-self:start}.shots{grid-template-columns:repeat(3,1fr)}.top-in{flex-wrap:wrap;gap:4px 24px}.top .cta{margin-left:auto;order:1}
+  .top nav{order:2;width:100%;margin:0;gap:0;justify-content:space-between;overflow-x:auto}.top nav a{padding:10px 8px}.top nav a:first-child{margin-left:-8px}html{scroll-padding-top:120px}}
 @media(max-width:700px){
   .hero{padding:32px 20px 48px;gap:28px}.wrap{padding:0 20px}
-  .phone,.tour{display:none}
+  .phone{display:none}.tour .row2 a,.tour .row2{display:none}.top-in{padding:10px 20px 2px}
+  .ba{grid-template-columns:1fr}
+  .cmp,.cmp tbody,.cmp tr,.cmp td,.cmp tbody th{display:block;width:auto}.cmp thead{display:none}.cmp td{border:0;padding:0 18px 12px}.cmp tbody th{padding-bottom:4px}.cmp td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
   .poster{display:block;position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
   .poster img{filter:blur(1.5px) brightness(.92)}
+  .poster{max-height:340px}
   .poster a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:rgba(250,247,242,.35)}
   .poster a b{background:var(--ink);color:var(--paper);padding:14px 26px;border-radius:999px;font-size:16px}
   .poster a span{font-size:13px;font-weight:600;background:rgba(250,247,242,.9);padding:2px 10px;border-radius:99px}
   .stats,.grid2,.hmw,.steps{grid-template-columns:1fr}
-  .feat{grid-template-columns:1fr;gap:16px}.feat img{max-width:260px}
-  .shots{grid-template-columns:repeat(2,1fr)}
-  .sec{padding:52px 0}
+  .feat{grid-template-columns:1fr;gap:16px}.feat img{max-width:200px;border-radius:20px}
+  .shots{display:flex;overflow-x:auto;margin:0 -20px;padding:0 20px 8px;scroll-snap-type:x proximity}.shots figure{flex:0 0 200px;scroll-snap-align:center}
+  .feat{padding:20px 0}.feat h3{line-height:1.3}.steps{gap:0;background:#fff;border:1px solid var(--line);border-radius:14px}.steps div{border:0;background:none;padding:12px 18px}.card{padding:18px 20px}.stat{padding:16px 20px}
+  .sec{padding:44px 0}.stats{gap:12px;margin:24px 0}.lead{font-size:17px}body{line-height:1.7}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -125,23 +143,24 @@ footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top
   <div>
     <div class="pills"><span>Product design</span><span>Messaging</span><span>Working prototype</span></div>
     <h1 id="t">Inbox That Knows</h1>
-    <p class="promise">An inbox that can tell a real opportunity from a sales pitch. Saying no takes one tap. And the conversations you care about don't go quiet.</p>
+    <p class="promise">An inbox that shows why each message is there. Pitches clear without a reply. And the conversations you care about come back before they go cold.</p>
     <p class="unoff">An unofficial concept for LinkedIn messaging</p>
     <p class="role">Concept, design and prototype by Samir Vijay Kumar · Dec 2026</p>
     <div class="tour">
-      <h2>Try it in 4 steps</h2>
+      <h2>Try it in 5 steps</h2>
       <ol>
-        <li><button data-step="foryou"><b>1</b><div>What's important for you?<span>The inbox sorted by intent, with a reason on every message</span></div></button></li>
-        <li><button data-step="pitch"><b>2</b><div>Clear the pitches<span>Open one and say no in one tap, or decline all politely</span></div></button></li>
-        <li><button data-step="inmail"><b>3</b><div>Check an InMail sender<span>Who they are, how many people they messaged, why it's sorted here</span></div></button></li>
-        <li><button data-step="followup"><b>4</b><div>Follow up Reminders<span>A nudge when a thread you care about goes quiet</span></div></button></li>
+        <li><button data-step="foryou"><b>1</b><div>See what needs you<span>Each message says why it's there</span></div></button></li>
+        <li><button data-step="pitch"><b>2</b><div>Clear the pitches<span>Archive them quietly, one by one or all at once</span></div></button></li>
+        <li><button data-step="unsure"><b>3</b><div>Settle the uncertain one<span>The inbox isn't sure about this recruiter, so it asks</span></div></button></li>
+        <li><button data-step="inmail"><b>4</b><div>Reply to the recruiter<span>Edit a suggested reply, send it, and see where it goes</span></div></button></li>
+        <li><button data-step="followup"><b>5</b><div>Pick up a quiet thread<span>A nudge when someone hasn't replied in days</span></div></button></li>
       </ol>
       <div class="row2"><button data-step="reset">Start over</button><a href="app/">Open full screen ↗</a></div>
     </div>
   </div>
   <div class="stage">
     <div class="phone"><iframe id="proto" src="app/?embed=1" title="Inbox That Knows prototype" loading="lazy"></iframe></div>
-    <div class="poster"><img src="assets/screens/01-for-you.png" alt="" width="390" height="780"><a href="app/"><b>View prototype</b><span>Opens full screen</span></a></div>
+    <div class="poster"><img src="assets/screens/01-for-you.png" alt="" width="390" height="780"><a href="app/?tour=1"><b>View prototype</b><span>Opens full screen, with a short guide</span></a></div>
   </div>
 </section>
 
@@ -149,60 +168,102 @@ footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top
 <section class="sec" id="why" aria-labelledby="why-h">
   <p class="kicker">Why it matters</p>
   <h2 class="st" id="why-h">The InMail that could change your career is lost in the pile</h2>
-  <p class="lead" style="font-style:italic">Picture Aditi between two meetings in Bengaluru. Forty-one unread messages. Somewhere in there is the recruiter she's been hoping to hear from. She scrolls, sees a wall of “Quick question…”, and closes the app.</p>
-  <p class="lead">On a professional network, the inbox is where real opportunities arrive: a recruiter, a client, an old manager with an idea. Right now they all look the same. AI tools have made outreach cheap to send at scale. The inbox still has no labels, folders, snooze or reminders. So people stop opening it. That's when the one message that mattered gets missed.</p>
-  <div class="stats">
-    <div class="stat"><b>LinkedIn spam</b><p>That's what one ad-industry columnist called it. Pitches now crowd out real conversations.</p></div>
-    <div class="stat"><b>Unwanted DMs</b><p>Members say it plainly in surveys. They strongly dislike unsolicited sales messages.</p></div>
-    <div class="stat"><b>Zero folders</b><p>No labels, folders or reminders. A whole set of add-on tools exists just to fill that gap.</p></div>
+  <p class="lead" style="font-style:italic">Picture Aditi between two meetings in Bengaluru. Eighteen unread messages. Somewhere in there is the recruiter she's been hoping to hear from. She scrolls, sees a wall of “Quick question…”, and closes the app.</p>
+  <p class="lead">On a professional network, the inbox is where a recruiter, a client or an old manager gets in touch. Next to a pile of sales messages, they all look the same.</p>
+  <div class="ba">
+    <figure><figcaption>Newest first<span>Two recruiters sit among the pitches</span></figcaption><ol>
+      <li><div>GrowthLoop Agency<small>We help designers get 10x more leads…</small></div><time>11:20</time></li>
+      <li><div>UX Bootcamp Pro<small>Exclusive seat in our AI design bootcamp…</small></div><time>11:05</time></li>
+      <li><div>AppForge Studios<small>Outsource your next app build…</small></div><time>10:51</time></li>
+      <li class="real"><div>Ananya Rao<small>I'm hiring a Senior Product Designer…</small></div><time>10:42</time></li>
+      <li class="real"><div>Devika Menon<small>We're growing fast and hiring designers…</small></div><time>9:30</time></li>
+      <li><div>LeadStack<small>Quick question about your sales pipeline…</small></div><time>Yesterday</time></li>
+    </ol></figure>
+    <figure><figcaption>Sorted by what needs her<span>The same messages in this concept</span></figcaption><ol>
+      <li class="h">Needs you</li>
+      <li class="real"><div>Ananya Rao<small>Role matches your “open to” settings</small></div><time>10:42</time></li>
+      <li class="h">Not sure, please check</li>
+      <li class="real"><div>Devika Menon<small>Sent to many people, but links a real job</small></div><time>9:30</time></li>
+      <li class="h">Pitches</li>
+      <li><div>14 sales messages<small>GrowthLoop Agency, UX Bootcamp Pro, AppForge Studios</small></div></li>
+    </ol></figure>
   </div>
-  <p class="src">Sources: <a href="https://www.mediapost.com/publications/article/389152/linkedin-should-be-rebranded-linkedspam-or-spamin.html" rel="noopener">MediaPost</a> · <a href="https://www.socialmediatoday.com/news/new-survey-shows-that-linkedin-users-strongly-dislike-unsolicited-dms/619180/" rel="noopener">Social Media Today</a> · <a href="https://techcrunch.com/2022/12/01/linkedin-rolls-out-focused-inbox-and-messaging-safety-tools-as-it-gets-to-grip-with-spam-and-scams" rel="noopener">TechCrunch</a> · <a href="https://www.trykondo.com/blog/linkedin-message-folders" rel="noopener">Kondo (inbox tool vendor)</a></p>
+  <p class="src">An illustration using messages from the prototype. It isn't a LinkedIn screenshot.</p>
+  <div class="stats">
+    <div class="stat"><b>Top annoyance</b><p>Unwanted messages came first when Social Media Today asked its LinkedIn audience what annoys them most. Over 5,000 responses, in 2022.</p></div>
+    <div class="stat"><b>“LinkedSpam”</b><p>The new name one MediaPost columnist suggested in 2023, after an inbox full of unsolicited InMail.</p></div>
+    <div class="stat"><b>No snooze</b><p>A 2026 guide to the LinkedIn inbox lists stars and filters, but no labels, snooze or dated reminders.</p></div>
+  </div>
+  <p class="src">Sources: <a href="https://www.socialmediatoday.com/news/new-survey-shows-that-linkedin-users-strongly-dislike-unsolicited-dms/619180/" rel="noopener">Social Media Today, 2022</a> · <a href="https://www.mediapost.com/publications/article/389152/linkedin-should-be-rebranded-linkedspam-or-spamin.html" rel="noopener">MediaPost, 2023</a> · <a href="https://useartemis.co/blog/linkedin-inbox-management-tools" rel="noopener">Artemis inbox guide, 2026</a>. The poll was of the site's own readers, and Artemis sells LinkedIn tools.</p>
 </section>
 
 <section class="sec" id="who" aria-labelledby="who-h">
   <p class="kicker">The user and the problem</p>
   <h2 class="st" id="who-h">Designed for the busy professionals losing trust in the inbox</h2>
   <div class="grid2">
-    <div class="card"><h3>Aditi, 34</h3><p class="sub">Senior Product Designer · Bengaluru · open to her next role</p><ul><li>Gets 20 to 50 messages a week; most are pitches</li><li>One or two are real: a recruiter, a hiring manager, a former manager</li><li>Reads messages on her phone between meetings, so she skims</li><li>Has missed a recruiter's reply, and forgotten to follow up after a good interview</li></ul></div>
+    <div class="card"><h3>Aditi, 34</h3><p class="sub">Senior Product Designer · Bengaluru · open to her next role</p><ul><li>Most of her messages are pitches. One or two are real</li><li>Reads messages on her phone between meetings, so she skims</li><li>Has missed a recruiter's reply, and forgotten to follow up after a good interview</li></ul><p class="sub" style="margin:14px 0 0">Aditi is fictional. I based her on public complaints and my own assumptions, not on interviews.</p></div>
     <div class="card"><h3>Also for</h3><p class="sub">Others with the same problem</p><ul><li>Job seekers waiting on replies, who need to remember to follow up</li><li>Senior leaders and founders buried in vendor outreach</li><li>Creators whose real collaboration requests sink under pitches</li></ul></div>
   </div>
   <p class="ps" style="margin-top:40px">“Busy professionals can't tell a real opportunity from a pitch at a glance, so important threads sink, follow-ups are forgotten, and the inbox becomes something to avoid.”</p>
   <div class="hmw">
     <div>Help people see in one glance which messages are real opportunities and which are pitches?</div>
-    <div>Make a polite “no” or “not now” take one tap, so pitches stop piling up?</div>
+    <div>Clear pitches in one tap, without rewarding the people who send them?</div>
     <div>Make sure an important thread never goes quiet without a reminder to follow up?</div>
   </div>
 </section>
 
+<section class="sec" id="today" aria-labelledby="today-h">
+  <p class="kicker">What LinkedIn already does</p>
+  <h2 class="st" id="today-h">LinkedIn already sorts the inbox. This concept shows its reasons</h2>
+  <table class="cmp"><thead><tr><th scope="col"><span style="position:absolute;clip-path:inset(50%)">Topic</span></th><th scope="col">LinkedIn today</th><th scope="col">This concept</th></tr></thead><tbody>
+    <tr><th scope="row">Sorting</th><td data-l="LinkedIn today">Focused Inbox splits messages into Focused and Other, by relevance</td><td data-l="This concept">Groups by what the message is for, with the reason on every row</td></tr>
+    <tr><th scope="row">Fixing a mistake</th><td data-l="LinkedIn today">You can move a message to the other tab</td><td data-l="This concept">You can move it, and the inbox says what will happen to the next one. When it isn't sure, it asks</td></tr>
+    <tr><th scope="row">Replies</th><td data-l="LinkedIn today">Smart replies</td><td data-l="This concept">A full draft in the message box, ready to edit</td></tr>
+    <tr><th scope="row">Follow-up</th><td data-l="LinkedIn today">Message nudges and stars</td><td data-l="This concept">A Waiting on them list, nudges on threads you track, and snooze</td></tr>
+  </tbody></table>
+  <p class="src">LinkedIn features as described by <a href="https://techcrunch.com/2022/12/01/linkedin-rolls-out-focused-inbox-and-messaging-safety-tools-as-it-gets-to-grip-with-spam-and-scams" rel="noopener">TechCrunch</a>, <a href="https://usenarrow.com/blogs/linkedin-focused-inbox" rel="noopener">Narrow</a> and <a href="https://useartemis.co/blog/linkedin-inbox-management-tools" rel="noopener">Artemis</a>, checked in December 2026.</p>
+</section>
+
 <section class="sec" id="solution" aria-labelledby="sol-h">
   <p class="kicker">The solution</p>
-  <h2 class="st" id="sol-h">Four small changes to the inbox</h2>
-  <div class="feat"><img src="assets/screens/01-for-you.png" alt="Inbox sorted into Needs you, Follow up and Pitches, each message with a reason chip" width="390" height="780" loading="lazy"><div><p class="num">01</p><h3>Categorised by intent and sorted by time</h3><p>“For you” groups messages into Needs you, Follow up and Pitches. Every message carries a short reason, like “Role matches your open-to settings · 3 mutuals”, so you can always see why a message landed there.</p><p class="why">I made the reason visible on purpose. People trust sorting they can see, and they can fix it with “Wrong group?”.</p></div></div>
-  <div class="feat"><img src="assets/screens/02-pitch-reply.png" alt="Pitch thread with a sheet of one-tap polite replies" width="390" height="780" loading="lazy"><div><p class="num">02</p><h3>A polite “no” in one tap</h3><p>Pitches fold into one row. Open one and choose “Not interested”, “Not now, check back in 3 months” or “Not the right person”. A kind reply is sent and the thread is archived. Or decline them all at once.</p><p class="why">Ignoring a pitch usually brings another follow-up. A short, polite reply ends it for both sides. (Emoticons used in sample design)</p></div></div>
-  <div class="feat"><img src="assets/screens/03-inmail-context.png" alt="InMail thread with an About this sender card and suggested replies" width="390" height="780" loading="lazy"><div><p class="num">03</p><h3>Context helps shape your reply</h3><p>Every thread shows who the sender is, shared connections, how many people they messaged this week, and why it was sorted as it was. Suggested replies match the intent: “Yes, share a few times”, “Send the JD first”.</p><p class="why">“Messaged 240 people this week” tells you more than any opening line.</p></div></div>
-  <div class="feat"><img src="assets/screens/04-follow-up.png" alt="Thread with a No reply in 6 days nudge and a Draft a follow-up button" width="390" height="780" loading="lazy"><div><p class="num">04</p><h3>Threads you care about never go quiet</h3><p>Track a thread and the inbox nudges you when it has had no reply for a few days, with a ready-to-edit follow-up. Or snooze it until Monday and it comes back on time.</p><p class="why">Many missed opportunities are just conversations nobody picked back up.</p></div></div>
+  <h2 class="st" id="sol-h">Five changes to the inbox</h2>
+  <div class="feat"><img src="assets/screens/01-for-you.png" alt="Inbox grouped into Needs you, Follow up, Not sure and Pitches, with a reason on each message" width="390" height="780" loading="lazy"><div><p class="num">01</p><h3>A reason on every message</h3><p>“For you” puts messages that need a reply first. Each one carries a short reason, like “Role matches your open-to settings · 3 mutuals”. If the reason is wrong, “Wrong group?” moves it.</p><p class="why">I made the reason visible so that people can disagree with it.</p></div></div>
+  <div class="feat"><img src="assets/screens/02-pitch.png" alt="A pitch with three choices: Archive quietly, Reply with a polite no, Report or block" width="390" height="600" loading="lazy"><div><p class="num">02</p><h3>Pitches clear without a reply</h3><p>Pitches fold into one row. Archive them all quietly, or open one to say a polite no, report it or block the sender.</p><p class="why">LinkedIn <a href="https://business.linkedin.com/sales-solutions/blog/l/linkedin-changes-inmail-policy-to-improve-quality-of-messages-and-response-rates" rel="noopener">gives the InMail credit back</a> when someone replies, even with a no. So archiving quietly is the default here.</p></div></div>
+  <div class="feat"><img src="assets/screens/03-not-sure.png" alt="A recruiter message marked Not sure, asking whether it is an opportunity or a pitch" width="390" height="600" loading="lazy"><div><p class="num">03</p><h3>It says when it isn't sure</h3><p>Devika is a real recruiter who messaged a lot of people. She looks like a pitch and might be a job. The inbox keeps her out of Pitches and asks Aditi to decide.</p><p class="why">Hiding a real opportunity is the worst mistake this inbox could make. Uncertain messages are never archived in bulk.</p></div></div>
+  <div class="feat"><img src="assets/screens/04-reply.png" alt="A suggested reply placed in the message box, ready to edit before sending" width="390" height="600" loading="lazy"><div><p class="num">04</p><h3>You always see a reply before it goes</h3><p>Pick a suggestion and the full message appears in the box, ready to edit. Once it's sent, the conversation moves from Needs you to Waiting on them.</p><p class="why">It's hard to take back a line you sent a recruiter by accident.</p></div></div>
+  <div class="feat"><img src="assets/screens/05-follow-up.png" alt="A conversation with no reply in 6 days, offering a draft follow-up or a reminder on Monday" width="390" height="600" loading="lazy"><div><p class="num">05</p><h3>Quiet conversations come back</h3><p>When a tracked conversation has had no reply for a few days, it moves to Follow up with a draft ready. Or set it aside until Monday. Snoozed messages have their own tab on the phone too.</p><p class="why">LinkedIn has nudges. I wanted the person to choose which conversations get one.</p></div></div>
+</section>
+
+<section class="sec" id="tradeoffs" aria-labelledby="tr-h">
+  <p class="kicker">What I changed</p>
+  <h2 class="st" id="tr-h">Three decisions I reversed after a critical review</h2>
+  <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+    <div class="card"><h3>Decline all politely</h3><p class="sub">Now: archive all quietly</p><p style="margin:0">The first version sent a kind no to every pitch. On LinkedIn, that would return InMail credits to the senders and tell them the account is active.</p></div>
+    <div class="card"><h3>One-tap replies</h3><p class="sub">Now: a draft you can edit</p><p style="margin:0">Suggestions used to send straight away. That was fast, and risky in the conversations that matter most.</p></div>
+    <div class="card"><h3>“Messaged 240 people”</h3><p class="sub">Now: “200+ people”</p><p style="margin:0">An exact count exposes how a sender works. A range still tells Aditi it's a mass message.</p></div>
+  </div>
+  <p style="margin:28px 0 0;max-width:44em"><strong>The open question is money.</strong> LinkedIn sells InMail, and showing a sender's reach could put paying customers off. It could also push them to send fewer, better messages. I'd want the team that sells InMail involved before any launch.</p>
 </section>
 
 <section class="sec" id="built" aria-labelledby="built-h">
   <p class="kicker">The build</p>
   <h2 class="st" id="built-h">A coded prototype that works on your phone and on desktop</h2>
+  <img class="wide" style="margin:0 0 28px" src="assets/screens/06-desktop.png" alt="Desktop view: groups on the left, sorted list, conversation, and an About this sender panel" width="2560" height="1600" loading="lazy">
   <div class="shots">
-    <figure><img src="assets/screens/01-for-you.png" alt="" loading="lazy"><figcaption>For you</figcaption></figure>
-    <figure><img src="assets/screens/02-pitch-reply.png" alt="" loading="lazy"><figcaption>One-tap reply</figcaption></figure>
-    <figure><img src="assets/screens/03-inmail-context.png" alt="" loading="lazy"><figcaption>Sender context</figcaption></figure>
-    <figure><img src="assets/screens/04-follow-up.png" alt="" loading="lazy"><figcaption>Follow-up nudge</figcaption></figure>
-    <figure><img src="assets/screens/05-pitch-zero.png" alt="" loading="lazy"><figcaption>Pitch inbox zero</figcaption></figure>
+    <figure><img src="assets/screens/07-waiting.png" alt="Inbox after a reply, with the recruiter under Waiting on them" width="390" height="600" loading="lazy"><figcaption>After a reply</figcaption></figure>
+    <figure><img src="assets/screens/08-scam.png" alt="A loan offer flagged as a possible scam" width="390" height="600" loading="lazy"><figcaption>Possible scam</figcaption></figure>
+    <figure><img src="assets/screens/09-snoozed.png" alt="Snoozed tab with one conversation due back on Monday" width="390" height="600" loading="lazy"><figcaption>Snoozed</figcaption></figure>
+    <figure><img src="assets/screens/10-archived.png" alt="An empty Pitches tab with an Undo message after archiving 14 pitches" width="390" height="600" loading="lazy"><figcaption>Cleared, with undo</figcaption></figure>
   </div>
-  <img class="wide" src="assets/screens/06-desktop.png" alt="Desktop view: groups on the left, sorted list, conversation, and an About this sender panel" loading="lazy">
 </section>
 
 <section class="sec" id="process" aria-labelledby="process-h">
   <p class="kicker">The process</p>
   <h2 class="st" id="process-h">From what people complain about to a working prototype, one decision at a time</h2>
   <div class="steps">
-    <div><b>Research</b><p>I read recent articles, surveys and forum threads on what members complain about, then ranked four problems by evidence.</p></div>
-    <div><b>Problem</b><p>I picked inbox overload over job trust, feed quality and post scheduling. It's the biggest everyday pain, with the clearest surface to design.</p></div>
-    <div><b>Wireframes</b><p>Low-fi phone and desktop flows for sorting, saying no, sender context and follow-ups.</p></div>
+    <div><b>Research</b><p>I read articles, surveys and forum threads on what members complain about, then ranked four problems by evidence. I haven't interviewed users yet.</p></div>
+    <div><b>Problem</b><p>I picked inbox overload over job trust, feed quality and post scheduling. It had the strongest evidence and the clearest surface to design.</p></div>
+    <div><b>Wireframes</b><p>Low-fi phone and desktop flows for sorting, saying no, sender context and follow-ups. Some of these ideas changed later.</p></div>
     <div><b>Prototype</b><p>Plain HTML, CSS and JavaScript. It follows LinkedIn's public visual language, with no brand assets.</p></div>
   </div>
   <p class="ai">AI-assisted research and prototyping. I framed the problem, made the design calls and reviewed every screen.</p>
@@ -211,10 +272,10 @@ footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top
 
 <section class="sec" id="next" aria-labelledby="next-h">
   <p class="kicker">What's next?</p>
-  <h2 class="st" id="next-h">There is more to the experience and user behaviours</h2>
+  <h2 class="st" id="next-h">Nobody has tested this yet. Here is what I'd measure first</h2>
   <div class="grid2">
-    <div class="card"><h3>Things to test</h3><ul><li>Time to find the one real message in a 40-message inbox, before and after</li><li>Do people trust the sorting more with reasons shown?</li><li>Do senders react better to a polite no than to silence?</li></ul></div>
-    <div class="card"><h3>Improving the build</h3><ul><li>A sender-side view: “your message was sorted as a pitch, here's why”</li><li>Rate limits and reach signals for mass InMail</li><li>Accessibility pass: screen reader labels for groups and reasons</li></ul></div>
+    <div class="card"><h3>Is it working?</h3><ul><li>Time to find the one real message in a full inbox, against a plain newest-first list</li><li>Replies to real opportunities within two days</li><li>Do people trust the sorting more when they can see the reason?</li></ul></div>
+    <div class="card"><h3>Is it doing harm?</h3><ul><li>Real opportunities filed as pitches. If this goes up, I'd stop the rollout</li><li>How often people use “Wrong group?”</li><li>InMail sent and answered, to see the effect on senders</li></ul></div>
   </div>
 </section>
 </div>
@@ -233,6 +294,7 @@ footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top
 (function(){var f=document.getElementById("proto");
 document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){
   document.querySelectorAll(".tour ol button").forEach(function(x){x.removeAttribute("aria-current")});
+  if(b.closest("ol")&&matchMedia("(max-width:700px)").matches){location.href="app/?tour="+(["foryou","pitch","unsure","inmail","followup"].indexOf(b.dataset.step)+1);return}
   if(b.closest("ol"))b.setAttribute("aria-current","true");
   try{f.contentWindow.postMessage({ibk:"go",step:b.dataset.step},location.origin)}catch(e){}})});
 })();
