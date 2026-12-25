@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<!--
+  Inbox That Knows · showcase page
+  Author: Samir Vijay Kumar
+  © 2026 Samir Vijay Kumar. All rights reserved.
+  Unofficial concept. Not affiliated with, or endorsed by, LinkedIn.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inbox That Knows · an unofficial messaging concept by Samir Vijay Kumar</title>
+<meta name="description" content="A professional inbox that sorts real opportunities from pitches, makes a polite no one tap, and never lets an important thread go quiet. Unofficial concept by Samir Vijay Kumar, not affiliated with LinkedIn.">
+<meta name="author" content="Samir Vijay Kumar">
+<meta property="og:title" content="Inbox That Knows">
+<meta property="og:description" content="An unofficial professional-messaging concept by Samir Vijay Kumar.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2329292B'/%3E%3Ctext x='16' y='23.5' text-anchor='middle' font-family='Georgia,Times New Roman,serif' font-size='22' font-weight='700' fill='%23FAF7F2'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#FAF7F2;--sand:#F2ECE3;--ink:#29292B;--muted:#6B645C;--line:#D9CFC1;--accent:#0A66C2;--serif:"Fraunces",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 var(--sans)}
+p{margin:0 0 22px}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:99}
+header.top{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px}
+.brand{font-family:var(--serif);font-size:19px;text-decoration:none}
+.top nav{display:flex;gap:20px;margin-left:auto;font-size:14px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--muted)}.top nav a:hover{color:var(--ink)}
+.cta{background:var(--ink);color:var(--paper);text-decoration:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{display:grid;grid-template-columns:1fr 430px;gap:56px;align-items:center;padding:56px 24px 72px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pills span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted);background:#fff}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,68px);line-height:1.02;margin:0 0 18px;letter-spacing:-.01em}
+.promise{font-size:20px;line-height:1.5;margin:0 0 18px;max-width:34em}
+.unoff{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:0 0 10px}
+.role{font-size:14px;color:var(--muted);margin:0 0 28px}
+.tour h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.tour ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:520px}
+.tour button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font:inherit;cursor:pointer;color:var(--ink)}
+.tour button:hover,.tour button[aria-current="true"]{border-color:var(--ink)}
+.tour button b{font-family:var(--serif);font-size:44px;line-height:.9;min-width:30px;align-self:flex-start;padding-top:2px}
+.tour button span{display:block;font-size:13px;color:var(--muted)}
+.tour .row2{display:flex;gap:16px;margin-top:14px;font-size:14px;font-weight:600}
+.tour .row2 button{all:unset;cursor:pointer;text-decoration:underline}
+.stage{position:relative;justify-self:center}
+.phone{width:410px;height:820px;border-radius:52px;background:#1d1d1f;padding:12px;box-shadow:0 30px 60px -20px rgba(41,41,43,.45)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:42px;background:#fff}
+.poster{display:none}
+.sec{padding:72px 0;border-top:1px solid var(--line)}
+.kicker{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
+h2.st{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin:0 0 24px;max-width:22em}
+.lead{font-size:18px;max-width:40em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:32px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat b{font-family:var(--serif);font-size:30px;display:block;line-height:1.1;margin-bottom:8px}
+.stat p{margin:0;font-size:14px;color:var(--muted)}
+.src{font-size:13px;color:var(--muted)}.src a{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 6px}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card ul{margin:0;padding-left:18px}.card li{margin:8px 0}
+.ps{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);line-height:1.35;margin:0 0 28px;max-width:30em}
+.hmw{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:h}
+.hmw div{border-top:2px solid var(--ink);padding-top:12px}
+.hmw div::before{counter-increment:h;content:"How might we · " counter(h);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;font-weight:600}
+.feat{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center;padding:28px 0}
+.feat+.feat{border-top:1px dashed var(--line)}
+.feat img{border-radius:28px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(41,41,43,.5)}
+.feat h3{font-family:var(--serif);font-weight:600;font-size:26px;margin:0 0 10px}
+.feat .num{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+.feat p{margin:0 0 16px;max-width:34em}
+.feat .why{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px}
+.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.shots figure{margin:0}.shots img{border-radius:18px;border:1px solid var(--line)}
+.shots figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.wide{margin-top:28px;border-radius:12px;border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:4px}
+.steps p{margin:0;font-size:14px;color:var(--muted)}
+.ai{font-size:14px;color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+footer{background:var(--ink);color:var(--paper);padding:56px 0 40px;margin-top:40px}
+footer .closing{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);margin:0 0 24px}
+footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+footer .links a{border:1px solid rgba(250,247,242,.4);border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;font-size:14px}
+footer .links a:first-child{background:var(--paper);color:var(--ink)}
+footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top:4px}
+@media(max-width:1020px){.hero{grid-template-columns:1fr}.stage{justify-self:start}.shots{grid-template-columns:repeat(3,1fr)}.top nav{display:none}.top .cta{margin-left:auto}}
+@media(max-width:700px){
+  .hero{padding:32px 20px 48px;gap:28px}.wrap{padding:0 20px}
+  .phone,.tour{display:none}
+  .poster{display:block;position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+  .poster img{filter:blur(1.5px) brightness(.92)}
+  .poster a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:rgba(250,247,242,.35)}
+  .poster a b{background:var(--ink);color:var(--paper);padding:14px 26px;border-radius:999px;font-size:16px}
+  .poster a span{font-size:13px;font-weight:600;background:rgba(250,247,242,.9);padding:2px 10px;border-radius:99px}
+  .stats,.grid2,.hmw,.steps{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr;gap:16px}.feat img{max-width:260px}
+  .shots{grid-template-columns:repeat(2,1fr)}
+  .sec{padding:52px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#prototype">Samir Vijay Kumar</a>
+  <nav aria-label="Page"><a href="#prototype">Prototype</a><a href="#why">Story</a><a href="#solution">Solution</a><a href="#process">Process</a><a href="#next">Next</a></nav>
+  <a class="cta" href="#contact">Let's talk</a>
+</div></header>
+
+<main id="main">
+<section class="hero wrap" id="prototype" aria-labelledby="t">
+  <div>
+    <div class="pills"><span>Product design</span><span>Messaging</span><span>Working prototype</span></div>
+    <h1 id="t">Inbox That Knows</h1>
+    <p class="promise">An inbox that can tell a real opportunity from a sales pitch. Saying no takes one tap. And the conversations you care about don't go quiet.</p>
+    <p class="unoff">An unofficial concept for LinkedIn messaging</p>
+    <p class="role">Concept, design and prototype by Samir Vijay Kumar · Dec 2026</p>
+    <div class="tour">
+      <h2>Try it in 4 steps</h2>
+      <ol>
+        <li><button data-step="foryou"><b>1</b><div>What's important for you?<span>The inbox sorted by intent, with a reason on every message</span></div></button></li>
+        <li><button data-step="pitch"><b>2</b><div>Clear the pitches<span>Open one and say no in one tap, or decline all politely</span></div></button></li>
+        <li><button data-step="inmail"><b>3</b><div>Check an InMail sender<span>Who they are, how many people they messaged, why it's sorted here</span></div></button></li>
+        <li><button data-step="followup"><b>4</b><div>Follow up Reminders<span>A nudge when a thread you care about goes quiet</span></div></button></li>
+      </ol>
+      <div class="row2"><button data-step="reset">Start over</button><a href="app/">Open full screen ↗</a></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="phone"><iframe id="proto" src="app/?embed=1" title="Inbox That Knows prototype" loading="lazy"></iframe></div>
+    <div class="poster"><img src="assets/screens/01-for-you.png" alt="" width="390" height="780"><a href="app/"><b>View prototype</b><span>Opens full screen</span></a></div>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="sec" id="why" aria-labelledby="why-h">
+  <p class="kicker">Why it matters</p>
+  <h2 class="st" id="why-h">The InMail that could change your career is lost in the pile</h2>
+  <p class="lead" style="font-style:italic">Picture Aditi between two meetings in Bengaluru. Forty-one unread messages. Somewhere in there is the recruiter she's been hoping to hear from. She scrolls, sees a wall of “Quick question…”, and closes the app.</p>
+  <p class="lead">On a professional network, the inbox is where real opportunities arrive: a recruiter, a client, an old manager with an idea. Right now they all look the same. AI tools have made outreach cheap to send at scale. The inbox still has no labels, folders, snooze or reminders. So people stop opening it. That's when the one message that mattered gets missed.</p>
+  <div class="stats">
+    <div class="stat"><b>LinkedIn spam</b><p>That's what one ad-industry columnist called it. Pitches now crowd out real conversations.</p></div>
+    <div class="stat"><b>Unwanted DMs</b><p>Members say it plainly in surveys. They strongly dislike unsolicited sales messages.</p></div>
+    <div class="stat"><b>Zero folders</b><p>No labels, folders or reminders. A whole set of add-on tools exists just to fill that gap.</p></div>
+  </div>
+  <p class="src">Sources: <a href="https://www.mediapost.com/publications/article/389152/linkedin-should-be-rebranded-linkedspam-or-spamin.html" rel="noopener">MediaPost</a> · <a href="https://www.socialmediatoday.com/news/new-survey-shows-that-linkedin-users-strongly-dislike-unsolicited-dms/619180/" rel="noopener">Social Media Today</a> · <a href="https://techcrunch.com/2022/12/01/linkedin-rolls-out-focused-inbox-and-messaging-safety-tools-as-it-gets-to-grip-with-spam-and-scams" rel="noopener">TechCrunch</a> · <a href="https://www.trykondo.com/blog/linkedin-message-folders" rel="noopener">Kondo (inbox tool vendor)</a></p>
+</section>
+
+<section class="sec" id="who" aria-labelledby="who-h">
+  <p class="kicker">The user and the problem</p>
+  <h2 class="st" id="who-h">Designed for the busy professionals losing trust in the inbox</h2>
+  <div class="grid2">
+    <div class="card"><h3>Aditi, 34</h3><p class="sub">Senior Product Designer · Bengaluru · open to her next role</p><ul><li>Gets 20 to 50 messages a week; most are pitches</li><li>One or two are real: a recruiter, a hiring manager, a former manager</li><li>Reads messages on her phone between meetings, so she skims</li><li>Has missed a recruiter's reply, and forgotten to follow up after a good interview</li></ul></div>
+    <div class="card"><h3>Also for</h3><p class="sub">Others with the same problem</p><ul><li>Job seekers waiting on replies, who need to remember to follow up</li><li>Senior leaders and founders buried in vendor outreach</li><li>Creators whose real collaboration requests sink under pitches</li></ul></div>
+  </div>
+  <p class="ps" style="margin-top:40px">“Busy professionals can't tell a real opportunity from a pitch at a glance, so important threads sink, follow-ups are forgotten, and the inbox becomes something to avoid.”</p>
+  <div class="hmw">
+    <div>Help people see in one glance which messages are real opportunities and which are pitches?</div>
+    <div>Make a polite “no” or “not now” take one tap, so pitches stop piling up?</div>
+    <div>Make sure an important thread never goes quiet without a reminder to follow up?</div>
+  </div>
+</section>
+
+<section class="sec" id="solution" aria-labelledby="sol-h">
+  <p class="kicker">The solution</p>
+  <h2 class="st" id="sol-h">Four small changes to the inbox</h2>
+  <div class="feat"><img src="assets/screens/01-for-you.png" alt="Inbox sorted into Needs you, Follow up and Pitches, each message with a reason chip" width="390" height="780" loading="lazy"><div><p class="num">01</p><h3>Categorised by intent and sorted by time</h3><p>“For you” groups messages into Needs you, Follow up and Pitches. Every message carries a short reason, like “Role matches your open-to settings · 3 mutuals”, so you can always see why a message landed there.</p><p class="why">I made the reason visible on purpose. People trust sorting they can see, and they can fix it with “Wrong group?”.</p></div></div>
+  <div class="feat"><img src="assets/screens/02-pitch-reply.png" alt="Pitch thread with a sheet of one-tap polite replies" width="390" height="780" loading="lazy"><div><p class="num">02</p><h3>A polite “no” in one tap</h3><p>Pitches fold into one row. Open one and choose “Not interested”, “Not now, check back in 3 months” or “Not the right person”. A kind reply is sent and the thread is archived. Or decline them all at once.</p><p class="why">Ignoring a pitch usually brings another follow-up. A short, polite reply ends it for both sides. (Emoticons used in sample design)</p></div></div>
+  <div class="feat"><img src="assets/screens/03-inmail-context.png" alt="InMail thread with an About this sender card and suggested replies" width="390" height="780" loading="lazy"><div><p class="num">03</p><h3>Context helps shape your reply</h3><p>Every thread shows who the sender is, shared connections, how many people they messaged this week, and why it was sorted as it was. Suggested replies match the intent: “Yes, share a few times”, “Send the JD first”.</p><p class="why">“Messaged 240 people this week” tells you more than any opening line.</p></div></div>
+  <div class="feat"><img src="assets/screens/04-follow-up.png" alt="Thread with a No reply in 6 days nudge and a Draft a follow-up button" width="390" height="780" loading="lazy"><div><p class="num">04</p><h3>Threads you care about never go quiet</h3><p>Track a thread and the inbox nudges you when it has had no reply for a few days, with a ready-to-edit follow-up. Or snooze it until Monday and it comes back on time.</p><p class="why">Many missed opportunities are just conversations nobody picked back up.</p></div></div>
+</section>
+
+<section class="sec" id="built" aria-labelledby="built-h">
+  <p class="kicker">The build</p>
+  <h2 class="st" id="built-h">A coded prototype that works on your phone and on desktop</h2>
+  <div class="shots">
+    <figure><img src="assets/screens/01-for-you.png" alt="" loading="lazy"><figcaption>For you</figcaption></figure>
+    <figure><img src="assets/screens/02-pitch-reply.png" alt="" loading="lazy"><figcaption>One-tap reply</figcaption></figure>
+    <figure><img src="assets/screens/03-inmail-context.png" alt="" loading="lazy"><figcaption>Sender context</figcaption></figure>
+    <figure><img src="assets/screens/04-follow-up.png" alt="" loading="lazy"><figcaption>Follow-up nudge</figcaption></figure>
+    <figure><img src="assets/screens/05-pitch-zero.png" alt="" loading="lazy"><figcaption>Pitch inbox zero</figcaption></figure>
+  </div>
+  <img class="wide" src="assets/screens/06-desktop.png" alt="Desktop view: groups on the left, sorted list, conversation, and an About this sender panel" loading="lazy">
+</section>
+
+<section class="sec" id="process" aria-labelledby="process-h">
+  <p class="kicker">The process</p>
+  <h2 class="st" id="process-h">From what people complain about to a working prototype, one decision at a time</h2>
+  <div class="steps">
+    <div><b>Research</b><p>I read recent articles, surveys and forum threads on what members complain about, then ranked four problems by evidence.</p></div>
+    <div><b>Problem</b><p>I picked inbox overload over job trust, feed quality and post scheduling. It's the biggest everyday pain, with the clearest surface to design.</p></div>
+    <div><b>Wireframes</b><p>Low-fi phone and desktop flows for sorting, saying no, sender context and follow-ups.</p></div>
+    <div><b>Prototype</b><p>Plain HTML, CSS and JavaScript. It follows LinkedIn's public visual language, with no brand assets.</p></div>
+  </div>
+  <p class="ai">AI-assisted research and prototyping. I framed the problem, made the design calls and reviewed every screen.</p>
+  <details><summary>See the wireframes</summary><img class="wide" src="assets/wireframes.png" alt="Greyscale wireframes of four phone screens and one desktop view" loading="lazy"></details>
+</section>
+
+<section class="sec" id="next" aria-labelledby="next-h">
+  <p class="kicker">What's next?</p>
+  <h2 class="st" id="next-h">There is more to the experience and user behaviours</h2>
+  <div class="grid2">
+    <div class="card"><h3>Things to test</h3><ul><li>Time to find the one real message in a 40-message inbox, before and after</li><li>Do people trust the sorting more with reasons shown?</li><li>Do senders react better to a polite no than to silence?</li></ul></div>
+    <div class="card"><h3>Improving the build</h3><ul><li>A sender-side view: “your message was sorted as a pitch, here's why”</li><li>Rate limits and reach signals for mass InMail</li><li>Accessibility pass: screen reader labels for groups and reasons</li></ul></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <p class="closing">Building design solutions to real-world problems</p>
+  <p style="margin:-12px 0 24px;color:rgba(250,247,242,.8)">I don't design screens. I translate experiences.</p>
+  <div class="links"><a href="mailto:samvijkum@gmail.com">Let's talk</a><a href="https://www.linkedin.com/in/callmesam" rel="noopener">LinkedIn</a><a href="assets/Samir_Vijay_Kumar_Resume.pdf">Resume</a></div>
+  <p class="also" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-16px 0 32px">Also see <a href="https://samir-vijay-kumar.github.io/pause-before-you-pay/" style="border:1px solid rgba(250,247,242,.4);border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;font-size:14px">Concept: Pause before you Pay</a></p>
+  <small>Designed and built by Samir Vijay Kumar.</small>
+  <small>© 2026 Samir Vijay Kumar. All rights reserved.</small>
+  <small>Unofficial concept. Not affiliated with or endorsed by LinkedIn. No LinkedIn logos or brand assets are used. People and companies in the prototype are fictional.</small>
+</div></footer>
+<script>
+(function(){var f=document.getElementById("proto");
+document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll(".tour ol button").forEach(function(x){x.removeAttribute("aria-current")});
+  if(b.closest("ol"))b.setAttribute("aria-current","true");
+  try{f.contentWindow.postMessage({ibk:"go",step:b.dataset.step},location.origin)}catch(e){}})});
+})();
+</script>
+</body>
+</html>
